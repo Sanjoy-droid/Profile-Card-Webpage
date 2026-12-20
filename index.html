@@ -3,115 +3,213 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Personal Profile</title>
+  <meta name="description" content="Sanjoy Kumar Guin — Full Stack Developer. Explore my skills, experience and projects.">
+  <title>Sanjoy Kumar Guin | Full Stack Developer</title>
   <style>
     :root {
       color-scheme: light;
-      --bg: #eef2ff;
-      --card: #ffffff;
-      --text: #202744;
-      --muted: #56617a;
-      --accent: #5145cd;
-      --chip: #eef0ff;
-      --border: #dce1f2;
-      --glow: #cdd6ff;
+      --bg: #f3f5fa;
+      --surface: #ffffff;
+      --text: #18223b;
+      --muted: #53617a;
+      --line: #dce2ee;
+      --accent: #5045c8;
+      --soft: #eeedff;
+      --shadow: 0 12px 35px #28356a0d;
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #111526;
-      --card: #1c2338;
+      --bg: #111522;
+      --surface: #1b2234;
       --text: #f0f2ff;
-      --muted: #b4bed7;
-      --accent: #b4adff;
-      --chip: #303654;
-      --border: #39435e;
-      --glow: #252c50;
+      --muted: #b5bfd7;
+      --line: #35405a;
+      --accent: #b9b2ff;
+      --soft: #303655;
+      --shadow: 0 12px 35px #0003;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
       color: var(--text);
-      background: radial-gradient(ellipse at 20% 15%, var(--glow), transparent 55%), var(--bg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
     }
-    .profile {
-      width: min(100%, 430px);
-      overflow: hidden;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      box-shadow: 0 18px 50px #171c4420;
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .page { width: min(100% - 32px, 1000px); margin: 36px auto; }
+    .hero, .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
     }
-    .cover {
-      height: 112px;
+    .hero { overflow: hidden; }
+    .banner {
+      height: 110px;
+      background: linear-gradient(115deg, #4338a5, #7062db 55%, #318ba0);
       position: relative;
-      background: linear-gradient(120deg, #5145cd, #8071ed 55%, #4ba8c7);
     }
     .theme-toggle {
       position: absolute;
+      right: 18px;
       top: 16px;
-      right: 16px;
-      padding: 9px 14px;
-      border: 1px solid #ffffff80;
+      padding: 9px 15px;
+      border: 1px solid #ffffff90;
       border-radius: 999px;
-      color: #fff;
-      background: #25205570;
+      background: #25205580;
+      color: white;
       font: inherit;
       font-size: 0.85rem;
       cursor: pointer;
     }
-    .theme-toggle:focus-visible { outline: 3px solid white; outline-offset: 3px; }
-    .content { padding: 0 28px 30px; }
+    .hero-content { padding: 0 28px 28px; }
     .avatar {
-      width: 76px;
-      height: 76px;
+      position: relative;
       display: grid;
       place-items: center;
-      position: relative;
-      margin-top: -38px;
-      border: 5px solid var(--card);
+      width: 86px;
+      height: 86px;
+      margin-top: -43px;
+      border: 5px solid var(--surface);
       border-radius: 50%;
-      background: var(--chip);
+      background: var(--soft);
       color: var(--accent);
-      font-size: 1.5rem;
-      font-weight: 700;
+      font-size: 1.65rem;
+      font-weight: 750;
     }
-    h1 { margin: 12px 0 2px; font-size: 1.9rem; line-height: 1.2; }
-    .role { margin: 0; color: var(--muted); font-size: 1rem; }
-    .skills { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
-    h2 { margin: 0 0 12px; font-size: 1rem; }
-    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
-    .skill-list li {
-      padding: 7px 13px;
-      border-radius: 999px;
-      background: var(--chip);
-      color: var(--accent);
-      font-size: 0.9rem;
+    h1, h2, h3, p { margin: 0; }
+    h1 { margin-top: 10px; font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.2; letter-spacing: -0.04em; }
+    .role { color: var(--accent); font-weight: 650; font-size: 1.15rem; margin-top: 4px; }
+    .bio { max-width: 760px; color: var(--muted); margin-top: 12px; }
+    .location { color: var(--muted); margin-top: 10px; font-size: 0.92rem; }
+    .status { display: inline-block; color: var(--accent); background: var(--soft); border-radius: 999px; padding: 3px 10px; margin-top: 12px; font-size: 0.85rem; font-weight: 600; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .links a {
+      display: inline-block;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 14px;
+      text-decoration: none;
       font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .links a:hover { background: var(--soft); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; margin-top: 18px; align-items: start; }
+    .column { display: grid; gap: 18px; }
+    .panel { padding: 24px; }
+    h2 { font-size: 1.3rem; letter-spacing: -0.025em; margin-bottom: 16px; }
+    h3 { font-size: 1.03rem; line-height: 1.4; }
+    .entry + .entry { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 18px; }
+    .meta { color: var(--muted); font-size: 0.86rem; margin: 3px 0 8px; }
+    .entry p, .entry li { color: var(--muted); font-size: 0.95rem; }
+    .entry ul { margin: 8px 0 0; padding-left: 19px; }
+    .entry li + li { margin-top: 5px; }
+    .skill-group + .skill-group { margin-top: 15px; }
+    .skill-group h3 { font-size: 0.86rem; color: var(--muted); margin-bottom: 7px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+    .chips li { background: var(--soft); color: var(--accent); padding: 5px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+    .details { color: var(--muted); font-size: 0.95rem; }
+    @media (max-width: 720px) {
+      .page { margin: 16px auto; }
+      .layout { grid-template-columns: 1fr; }
+      .hero-content, .panel { padding-left: 20px; padding-right: 20px; }
     }
   </style>
 </head>
 <body>
-  <main class="profile" aria-labelledby="profile-name">
-    <div class="cover">
-      <button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
-    </div>
-    <div class="content">
-      <div class="avatar" aria-hidden="true">YN</div>
-      <h1 id="profile-name">Your Name</h1>
-      <p class="role">Your Role</p>
-      <section class="skills" aria-labelledby="skills-title">
-        <h2 id="skills-title">Technical skills</h2>
-        <ul class="skill-list">
-          <li>Skill One</li>
-          <li>Skill Two</li>
-          <li>Skill Three</li>
-        </ul>
-      </section>
+  <main class="page">
+    <header class="hero">
+      <div class="banner">
+        <button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button>
+      </div>
+      <div class="hero-content">
+        <div class="avatar" aria-hidden="true">SG</div>
+        <h1>Sanjoy Kumar Guin</h1>
+        <p class="role">Full Stack Developer</p>
+        <p class="bio">I build end-to-end web applications with the MERN stack, Next.js, TypeScript, Prisma, Tailwind CSS and PostgreSQL. My experience includes startup onboarding, responsive portfolio sites and interactive learning tools.</p>
+        <p class="location">Memari, West Bengal, India</p>
+        <span class="status">Open to remote opportunities</span>
+        <nav class="links" aria-label="Contact and social links">
+          <a href="mailto:guinsanjoy34@gmail.com">Email</a>
+          <a href="tel:+918145740421">Call</a>
+          <a href="https://github.com/Sanjoy-droid/">GitHub</a>
+          <a href="https://sanjoy-droid.vercel.app/">Portfolio</a>
+        </nav>
+      </div>
+    </header>
+    <div class="layout">
+      <div class="column">
+        <section class="panel" aria-labelledby="experience-title">
+          <h2 id="experience-title">Experience</h2>
+          <article class="entry">
+            <h3>Full Stack Developer · Bloomr World</h3>
+            <p class="meta">Dec 2025 – Mar 2026 · Remote</p>
+            <ul>
+              <li>Built startup profile onboarding with completion-percentage tracking using the MERN stack.</li>
+              <li>Implemented listing filters by size, market and industry, and owned the full stack and database design.</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <h3>Freelance Web Developer · Client Portfolio Website</h3>
+            <p class="meta">Sep 2025 · Remote</p>
+            <p>Delivered a responsive Next.js portfolio with brand-aligned components, advanced styling and Framer Motion animations.</p>
+          </article>
+          <article class="entry">
+            <h3>Frontend Developer · Lernn AI</h3>
+            <p class="meta">Apr 2025 – Jun 2025 · Remote</p>
+            <ul>
+              <li>Built a practice system for multiple-choice questions, passages and written responses.</li>
+              <li>Created an inline dictionary with hover definitions and click-to-speak audio using REST APIs.</li>
+            </ul>
+          </article>
+        </section>
+        <section class="panel" aria-labelledby="projects-title">
+          <h2 id="projects-title">Projects</h2>
+          <article class="entry">
+            <h3>feature101</h3>
+            <p class="meta">Full-stack feature registry &amp; CLI · 2026</p>
+            <p>Built a shadcn/ui-inspired registry of reusable full-stack features, installable through a single CLI command. Built with Next.js, TypeScript, Prisma and PostgreSQL.</p>
+          </article>
+        </section>
+        <section class="panel" aria-labelledby="education-title">
+          <h2 id="education-title">Education</h2>
+          <article class="entry">
+            <h3>B.Sc. in Computer Science</h3>
+            <p class="meta">Burdwan University · West Bengal</p>
+          </article>
+        </section>
+      </div>
+      <div class="column">
+        <section class="panel" aria-labelledby="skills-title">
+          <h2 id="skills-title">Technical skills</h2>
+          <div class="skill-group">
+            <h3>Languages</h3>
+            <ul class="chips"><li>JavaScript</li><li>TypeScript</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Frontend</h3>
+            <ul class="chips"><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>shadcn/ui</li><li>Framer Motion</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Backend</h3>
+            <ul class="chips"><li>Node.js</li><li>Express.js</li><li>REST APIs</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Databases &amp; ORM</h3>
+            <ul class="chips"><li>PostgreSQL</li><li>MongoDB</li><li>Prisma</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Tools</h3>
+            <ul class="chips"><li>Git</li><li>GitHub</li></ul>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="languages-title">
+          <h2 id="languages-title">Languages</h2>
+          <p class="details">English · Hindi · Bengali</p>
+        </section>
+      </div>
     </div>
   </main>
   <script>
@@ -121,7 +219,6 @@
       const dark = theme === 'dark';
       root.dataset.theme = theme;
       toggle.textContent = dark ? 'Light mode' : 'Dark mode';
-      toggle.setAttribute('aria-pressed', String(dark));
     }
     try {
       setTheme(localStorage.getItem('profile-theme') === 'dark' ? 'dark' : 'light');
