@@ -362,3 +362,39 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--violet); outlin
   .portrait-outline { transition: transform 250ms ease; }
   .hero-art:hover .portrait-outline { transform: rotate(0deg); }
 }
+
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid #141414;
+  background: transparent;
+  color: #141414;
+  font-weight: 900;
+  cursor: pointer;
+}
+.copy-button[hidden] { display: none; }
+.copy-button:hover { background: #141414; color: var(--lime); }
+.copy-status {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 10;
+  max-width: calc(100vw - 32px);
+  padding: 11px 16px;
+  background: #141414;
+  color: #f5f3eb;
+  border: 1px solid var(--lime);
+  box-shadow: 0 6px 20px #0003;
+  font-size: 0.9rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.copy-status:empty {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  opacity: 0;
+}
