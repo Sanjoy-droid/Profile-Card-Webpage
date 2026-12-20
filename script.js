@@ -2,26 +2,26 @@ const root = document.documentElement;
 const themeToggle = document.getElementById("theme-toggle");
 
 function applyTheme(theme) {
-  const dark = theme === "dark";
-  root.dataset.theme = dark ? "dark" : "light";
-  themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#111722" : "#f5f3ee";
+  const light = theme === "light";
+  root.dataset.theme = light ? "light" : "dark";
+  themeToggle.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+  document.querySelector('meta[name="theme-color"]').content = light ? "#f3f1e9" : "#141414";
 }
 
-let savedTheme = "light";
+let savedTheme = "dark";
 try {
-  savedTheme = localStorage.getItem("profile-theme") || "light";
+  savedTheme = localStorage.getItem("portfolio-theme-v3") || "dark";
 } catch {
-  // Theme switching still works when browser storage is unavailable.
+  // Theme switching works even when storage is unavailable.
 }
 applyTheme(savedTheme);
 
 themeToggle.addEventListener("click", () => {
-  const theme = root.dataset.theme === "dark" ? "light" : "dark";
+  const theme = root.dataset.theme === "light" ? "dark" : "light";
   applyTheme(theme);
   try {
-    localStorage.setItem("profile-theme", theme);
+    localStorage.setItem("portfolio-theme-v3", theme);
   } catch {
-    // Browser storage is optional.
+    // Storage is optional.
   }
 });
